@@ -1,0 +1,152 @@
+.events {
+  min-height: 792px;
+  padding: 22px 26px !important;
+
+  .react-datepicker-wrapper {
+    margin-left: 10px;
+    width: 160px;
+  }
+  .datetime-picker {
+    padding: 6px;
+    border-color: gray;
+    border-radius: 5px;
+    outline: none;
+    border: 1px solid #cbcbcb;
+    width: 100%;
+
+
+  }
+  .clear-filters {
+    display: flex;
+    color: rgba(33, 133, 208, 1);
+    cursor: pointer;
+    margin-left: 10px;
+  }
+
+  .ui.primary.button.export-btn {
+    background-color: rgb(172, 113, 255);;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      margin-left: 8px;
+    }
+    &:hover {
+      background-color: rgba(217, 191, 253, 1);
+    }
+  }
+
+  .events-header-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+
+    h2 {
+      margin: 0;
+    }
+
+    .mark {
+      min-height: 30px;
+      min-width: 30px;
+      background-color: #2185d0;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+  }
+
+  .events-header p {
+    max-width: 1310px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    color: #767676;
+  }
+
+  .events-actions {
+    align-items: baseline;
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0 14px 0;
+
+    section {
+      display: flex;
+      align-items: center;
+
+      .ui.selection.dropdown {
+        padding: 4px 10px;
+        min-height: 32px;
+        display: flex;
+        align-items: center;
+
+        i {
+          top: 6px;
+        }
+
+        &:nth-child(2) {
+          margin: 6px;
+        }
+      }
+    }
+  }
+
+  .ui.sortable.table.events-list-table {
+    thead th {
+      border-left: none !important;
+      background-color: white;
+      padding: 8px 11px;
+      color: #676767 !important;
+
+
+      &:not(:first-child) {
+        cursor: default;
+
+        &:hover {
+          background-color: white;
+        }
+      }
+    }
+    .event-owner {
+      color: #676767;
+    }
+    .name-cell {
+      display: flex;
+      align-items: center;
+
+      img {
+        margin-right: 20px;
+      }
+    }
+    .events-not-found {
+      height: 160px;
+
+      td {
+        position: relative;
+      }
+      .events-not-found-item {
+        position: absolute;
+        top: 35px;
+        left: 40%;
+        width: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        p {
+          font-size: 18px;
+          font-weight: 500;
+          line-height: 21.6px;
+          text-align: left;
+        }
+      }
+
+    }
+  }
+}

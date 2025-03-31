@@ -1,0 +1,31 @@
+.small-input {
+  height: 32px;
+  width: 250px;
+}
+.status-indicator {
+  padding: 0 12px;
+  width: min-content;
+  height: 38px;
+  border-radius: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.status-indicator i {
+  font-size: 1rem !important;
+}
+.flex {
+  display: flex;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2c2c2c;
+  margin: 2px;
+}
