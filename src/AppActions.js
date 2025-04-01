@@ -1,5 +1,5 @@
 import * as ActionTypes from "./AppConstants";
-import { fetchData } from "container/Api";
+import { fetchDataWithHeaders } from "container/Api";
 import cogoToast from "cogo-toast";
 import _ from "lodash";
 
@@ -9,11 +9,33 @@ export const errorNotification = (key) => {
   cogoToast.error(ActionTypes.notificationMessages[localStorage.getItem("icdc-lang") || "en"][key], notificationOptions);
 };
 
-export const successNotification = (key) => cogoToast.success(ActionTypes.notificationMessages[localStorage.getItem("icdc-lang") || "en"][key], notificationOptions);
+export const successNotification = (key) =>
+  cogoToast.success(ActionTypes.notificationMessages[localStorage.getItem("icdc-lang") || "en"][key], notificationOptions);
 
 export const infoNotification = (msg) => cogoToast.info(msg, notificationOptions);
 
-export const fetchEvents = ({ search, pageLimit, pageOffset, from, to }) => ({
+export const fetchEventsDataAction = (queryData) => ({
   type: ActionTypes.EVENTS_FETCH,
-  payload: fetchData(ActionTypes.eventsUrl(search, pageLimit, pageOffset, from, to)).then((response) => response),
+  payload: fetchDataWithHeaders(ActionTypes.eventsUrl(queryData)),
+});
+
+const setEventsTotalCount = (payload) => ({
+  type: ActionTypes.EVENTS_TOTAL_COUNT,
+  payload,
+});
+
+export const fetchEvents = (queryData) => (dispatch) => {
+  dispatch({ type: `${ActionTypes.EVENTS_FETCH}_PENDING` });
+  const response = dispatch(fetchEventsDataAction(queryData));
+
+  response
+    .then((result) => {
+      dispatch(setEventsTotalCount(result.value.headers["x-total-count"]));
+    })
+    .catch((error) => errorNotification(error.response?.statusText));
+};
+
+export const selectEvents = (events) => ({
+  type: ActionTypes.SELECT_EVENTS,
+  payload: events,
 });

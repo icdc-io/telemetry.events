@@ -2,6 +2,13 @@
   min-height: 792px;
   padding: 22px 26px !important;
 
+  .loader-wrapper {
+    height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .react-datepicker-wrapper {
     margin-left: 10px;
     width: 160px;
@@ -13,8 +20,6 @@
     outline: none;
     border: 1px solid #cbcbcb;
     width: 100%;
-
-
   }
   .clear-filters {
     display: flex;
@@ -24,7 +29,7 @@
   }
 
   .ui.primary.button.export-btn {
-    background-color: rgb(172, 113, 255);;
+    background-color: rgb(172, 113, 255);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -58,6 +63,7 @@
       font-size: 16px;
       font-weight: 600;
       margin-left: 10px;
+      padding: 0 10px;
     }
   }
 
@@ -104,7 +110,6 @@
       padding: 8px 11px;
       color: #676767 !important;
 
-
       &:not(:first-child) {
         cursor: default;
 
@@ -113,17 +118,14 @@
         }
       }
     }
-    .event-owner {
-      color: #676767;
-    }
-    .name-cell {
-      display: flex;
-      align-items: center;
 
-      img {
-        margin-right: 20px;
-      }
+    .name-cell {
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      color: #2184d0;
     }
+
     .events-not-found {
       height: 160px;
 
@@ -146,7 +148,14 @@
           text-align: left;
         }
       }
-
     }
+
+    .selected {
+      background-color: #2184d015;
+    }
+  }
+
+  .ui.tiny.pagination.menu {
+    float: right;
   }
 }

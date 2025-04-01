@@ -1,6 +1,7 @@
 export const EVENTS_FETCH = 'EVENTS_FETCH';
-
-export const eventsUrl = (search, pageLimit, pageOffset, from, to) => `/events?page[limit]=${pageLimit}&page[offset]=${pageOffset}&filter[from]=${from}&filter[to]=${to}&filter[search]=${search}`;
+export const EVENTS_TOTAL_COUNT = 'EVENTS_TOTAL_COUNT';
+export const SELECT_EVENTS = 'SELECT_EVENTS';
+export const eventsUrl = (queryData) => `/events${queryData}`;
 
 
 export const notificationMessages = {

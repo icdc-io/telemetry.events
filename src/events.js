@@ -18,7 +18,7 @@ const Events = ({ t, store }) => {
       <Router basename={process.env.NODE_ENV === "production" ? "/telemetry" : ""}>
         <Switch>
           <Route exact path={"/events"} render={() => <EventsContent t={t} />} />
-          {/* <Route exact path={"/events/:event_id"} render={() => <EventDetails t={t} />} /> */}
+          <Route exact path={"/events/:event_id"} render={() => <EventDetails t={t} />} />
           <Redirect to={`/`} />
         </Switch>
       </Router>

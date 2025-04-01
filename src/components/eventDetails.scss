@@ -1,2 +1,15 @@
 .event-details {
+
+    .event-details-info {
+        display: grid;
+        grid-template-columns: auto auto auto;
+        gap: 10px;
+        max-width: 800px;
+
+        .event-details-info-item {
+            display: flex;
+            flex-direction: column;
+            min-width: 100px;
+        }
+    }
 }

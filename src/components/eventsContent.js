@@ -3,15 +3,20 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "react-datepicker/dist/react-datepicker-cssmodules.css";
 import PropTypes from "prop-types";
-import { withRouter } from "react-router-dom";
+import { withRouter, Link } from "react-router-dom";
 import "./eventsContent.scss";
-import { Button, Checkbox, Input, Pagination, Segment, Table } from "semantic-ui-react";
+import { Button, Checkbox, Input, Loader, Pagination, Segment, Table } from "semantic-ui-react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchEvents } from "../AppActions";
-import { eventsListHeaders, initialEventsParams } from "../constants/initialData";
+import { fetchEvents, selectEvents } from "../AppActions";
+import { eventsListHeaders, initialDateTimeInterval } from "../constants/initialData";
 import exportIcon from "../assets/exportIcon.svg";
 import external from "../assets/external.svg";
 import { formatDateToIso } from "../utils/formatDate";
+import { debounce } from "../utils/debounce";
+
+const debouncedFetchEvents = debounce((dispatch, params) => {
+  dispatch(fetchEvents(params));
+}, 1000);
 
 const EventsContent = ({ t, history }) => {
   window.goToRootRoute = () => history.push("/events");
@@ -19,75 +24,89 @@ const EventsContent = ({ t, history }) => {
   const dispatch = useDispatch();
 
   const events = useSelector((state) => state.EventsStore.events);
+  const eventsTotalCount = useSelector((state) => state.EventsStore.eventsTotalCount);
   const eventsFetchStatus = useSelector((state) => state.EventsStore.eventsFetchStatus);
   const user = useSelector((state) => state.host.user);
   const lang = useSelector((state) => state.host.lang);
 
-  const [eventsQuery, setEventsQuery] = useState(initialEventsParams);
+  const [dateTimeInterval, setDateTimeInterval] = useState(initialDateTimeInterval);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [isSelectedAll, setIsSelectedAll] = useState(false);
 
-  const [selectedRows, setSelectedRows] = useState([]);
+  const selectedEvents = useSelector((state) => state.EventsStore.selectedEvents);
   const [column, setColumn] = useState(null);
 
   const vendorDomain = window.location.origin.split(".").slice(-2).join(".");
   const HELP_LINK = `https://docs.${vendorDomain}/${lang}/`; //todo add link
   const DEFAULT_PER_PAGE = 50;
 
-  useEffect(() => {
+  function buildQueryData(params) {
+    const query = [`page[limit]=${params.pageLimit}`, `page[offset]=${params.pageOffset}`];
+    const searchString = params.search?.toLowerCase().trim();
+
+    if (searchString) {
+      query.push(`filter[search]=${searchString}`);
+    }
+
     const currentDate = new Date();
     const pastDate = new Date(currentDate);
     pastDate.setDate(currentDate.getDate() - 90);
 
     const formattedCurrentDate = formatDateToIso(currentDate);
     const formattedPastDate = formatDateToIso(pastDate);
+
+    if (params.from) {
+      query.push(`filter[from]=${formatDateToIso(params.from)}`);
+    } else {
+      query.push(`filter[from]=${formattedPastDate}`);
+    }
+
+    if (params.to) {
+      query.push(`filter[to]=${formatDateToIso(params.to)}`);
+    } else {
+      query.push(`filter[to]=${formattedCurrentDate}`);
+    }
+
+    return `?${query.join("&")}`;
+  }
+
+  useEffect(() => {
     dispatch(
-      fetchEvents({
-        search: eventsQuery.search,
-        pageLimit: DEFAULT_PER_PAGE,
-        pageOffset: 0,
-        from: formattedPastDate,
-        to: formattedCurrentDate,
-      })
+      fetchEvents(
+        buildQueryData({
+          search: search,
+          pageLimit: DEFAULT_PER_PAGE,
+          pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
+          from: dateTimeInterval.startDate,
+          to: dateTimeInterval.endDate,
+        })
+      )
     );
-  }, [dispatch, user]);
-
-  useEffect(() => {
-    const currentDate = new Date();
-    const pastDate = new Date(currentDate);
-    pastDate.setDate(currentDate.getDate() - 90);
-
-    const formattedCurrentDate = formatDateToIso(currentDate);
-    const formattedPastDate = formatDateToIso(pastDate);
-
-    const handler = setTimeout(() => {
-      if (eventsQuery.search || eventsQuery.startDate || eventsQuery.endDate) {
-        dispatch(
-          fetchEvents({
-            search: eventsQuery.search,
-            pageLimit: DEFAULT_PER_PAGE,
-            pageOffset: 0,
-            from: eventsQuery.startDate ? formatDateToIso(eventsQuery.startDate) : formattedPastDate,
-            to: eventsQuery.endDate ? formatDateToIso(eventsQuery.endDate) : formattedCurrentDate,
-          })
-        );
-      }
-    }, 1000);
-
-    return () => {
-      clearTimeout(handler);
-    };
-  }, [eventsQuery]);
+  }, [user, dateTimeInterval, currentPage]);
 
   const displayHeaders = eventsListHeaders.map((item, key) =>
     item.name === "checkbox" ? (
       <Table.HeaderCell
         key={key}
+        textAlign={item.name === "checkbox" ? "center" : "left"}
         onClick={() => {
           if (item.sortable) {
             // handleSort(item.name);
           }
         }}
       >
-        <Checkbox />
+        <Checkbox
+          checked={isSelectedAll}
+          onChange={(e, data) => {
+            setIsSelectedAll(data.checked);
+            if (data.checked) {
+              dispatch(selectEvents(events));
+            } else {
+              dispatch(selectEvents([]));
+            }
+          }}
+        />
       </Table.HeaderCell>
     ) : (
       <Table.HeaderCell
@@ -103,22 +122,21 @@ const EventsContent = ({ t, history }) => {
       </Table.HeaderCell>
     )
   );
-
+  console.log(selectedEvents);
   const tableCells = (event) => {
     const tableRow = eventsListHeaders.map((header, key) => {
       let content = event[header.name];
-      console.log(content);
 
       if (header.name === "checkbox") {
         content = (
           <div>
             <Checkbox
-              defaultChecked={false}
+              checked={selectedEvents.includes(event)}
               onChange={(e, data) => {
                 if (data.checked) {
-                  setSelectedRows([...selectedRows, event]);
+                  dispatch(selectEvents([...selectedEvents, event]));
                 } else {
-                  setSelectedRows(selectedRows.filter((e) => e.id !== event.id));
+                  dispatch(selectEvents(selectedEvents.filter((e) => e.eventId !== event.eventId)));
                 }
               }}
             />
@@ -129,7 +147,7 @@ const EventsContent = ({ t, history }) => {
       if (header.name === "timestamp") {
         const timestamp = event.timestamp;
         const milliseconds = timestamp / 1000000;
-        const date = new Date(milliseconds); 
+        const date = new Date(milliseconds);
         content = date.toLocaleString("en-US", {
           year: "numeric",
           month: "short",
@@ -139,8 +157,12 @@ const EventsContent = ({ t, history }) => {
         });
       }
 
+      if (header.name === "eventName") {
+        content = <Link to={`/events/${event.eventId}`} className="name-cell">{content}</Link>;
+      }
+
       return (
-        <Table.Cell key={key} textAlign="left" width={header.width}>
+        <Table.Cell key={key} textAlign={header.name !== "checkbox" ? "left" : "center"} width={header.width}>
           {content || "—"}
         </Table.Cell>
       );
@@ -148,7 +170,45 @@ const EventsContent = ({ t, history }) => {
     return tableRow;
   };
 
-  const displayTableData = events.map((el, key) => <Table.Row key={key}>{tableCells(el)}</Table.Row>);
+  const handlePaginationChange = (e, { activePage }) => {
+    setCurrentPage(activePage);
+  };
+
+  const handleInputSearch = (e) => {
+    setSearch(e.target.value);
+    setCurrentPage(1);
+
+    debouncedFetchEvents(
+      dispatch,
+      buildQueryData({
+        search: e.target.value,
+        pageLimit: DEFAULT_PER_PAGE,
+        pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
+        from: dateTimeInterval.startDate,
+        to: dateTimeInterval.endDate,
+      })
+    );
+  };
+
+  const clearFilters = () => {
+    setDateTimeInterval(initialDateTimeInterval);
+    setSearch("");
+    if (dateTimeInterval.startDate || dateTimeInterval.endDate || search) {
+      setCurrentPage(1);
+      dispatch(
+        fetchEvents(
+          buildQueryData({
+            search: search,
+            pageLimit: DEFAULT_PER_PAGE,
+            pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
+            from: dateTimeInterval.startDate,
+            to: dateTimeInterval.endDate,
+          })
+        )
+      );
+    }
+  };
+  const displayTableData = events.map((el, key) => <Table.Row key={key} className={selectedEvents.includes(el) ? "selected" : ""}>{tableCells(el)}</Table.Row>);
 
   const eventsNotFound = (
     <Table.Row className="events-not-found">
@@ -165,7 +225,7 @@ const EventsContent = ({ t, history }) => {
       <div className="events-header">
         <div className="events-header-item">
           <h2>{t("events")}</h2>
-          <div className="mark">{events.length}</div>
+          <div className="mark">{eventsTotalCount}</div>
         </div>
         <p>
           {t("eventsDescript")}{" "}
@@ -176,20 +236,14 @@ const EventsContent = ({ t, history }) => {
       </div>
       <div className="events-actions">
         <section>
-          <Input
-            className="small-input"
-            icon="search"
-            placeholder={t("searchByKeyword")}
-            onChange={(event) => setEventsQuery({ ...eventsQuery, search: event.target.value })}
-            value={eventsQuery.search}
-          />
+          <Input className="small-input" icon="search" placeholder={t("searchByKeyword")} onChange={handleInputSearch} value={search} />
           <DatePicker
             className="datetime-picker"
             selectsStart
-            selected={eventsQuery.startDate}
-            startDate={eventsQuery.startDate}
-            endDate={eventsQuery.endDate}
-            onChange={(date) => setEventsQuery({ ...eventsQuery, startDate: date })}
+            selected={dateTimeInterval.startDate}
+            startDate={dateTimeInterval.startDate}
+            endDate={dateTimeInterval.endDate}
+            onChange={(date) => setDateTimeInterval({ ...dateTimeInterval, startDate: date })}
             placeholderText="From"
             showTimeSelect
             dateFormat="Pp"
@@ -197,34 +251,47 @@ const EventsContent = ({ t, history }) => {
           <DatePicker
             className="datetime-picker"
             selectsEnd
-            selected={eventsQuery.endDate}
-            endDate={eventsQuery.endDate}
-            startDate={eventsQuery.startDate}
-            onChange={(date) => setEventsQuery({ ...eventsQuery, endDate: date })}
+            selected={dateTimeInterval.endDate}
+            endDate={dateTimeInterval.endDate}
+            startDate={dateTimeInterval.startDate}
+            onChange={(date) => setDateTimeInterval({ ...dateTimeInterval, endDate: date })}
             placeholderText="To"
             showTimeSelect
             dateFormat="Pp"
           />
 
-          <div className="clear-filters" onClick={() => setEventsQuery(initialEventsParams)}>
+          <div className="clear-filters" onClick={clearFilters}>
             <p>{t("clearFilters")}</p>
           </div>
         </section>
         <div style={{ display: "flex" }}>
-          <Button primary className="export-btn" disabled>
+          <Button primary className="export-btn" disabled={selectedEvents.length === 0}>
             {t("export")} <img src={exportIcon} />
           </Button>
         </div>
       </div>
-      <div className="table-container">
-        <Table className="events-list-table" selectable={false} sortable>
-          <Table.Header>
-            <Table.Row>{displayHeaders}</Table.Row>
-          </Table.Header>
-          <Table.Body>{eventsFetchStatus === "pending" ? <p>loading</p> : events.length === 0 ? eventsNotFound : displayTableData}</Table.Body>
-        </Table>
-        <Pagination defaultActivePage={1} totalPages={10} size="medium" />
-      </div>
+      {eventsFetchStatus === "pending" ? (
+        <div className="loader-wrapper">
+          <Loader active inline="centered" />
+        </div>
+      ) : (
+        <div className="table-container">
+          <Table className="events-list-table" selectable={false} sortable>
+            <Table.Header>
+              <Table.Row>{displayHeaders}</Table.Row>
+            </Table.Header>
+            <Table.Body>{events.length === 0 ? eventsNotFound : displayTableData}</Table.Body>
+          </Table>
+          {eventsTotalCount > DEFAULT_PER_PAGE && (
+            <Pagination
+              activePage={currentPage}
+              size="tiny"
+              onPageChange={handlePaginationChange}
+              totalPages={Math.ceil(eventsTotalCount / DEFAULT_PER_PAGE)}
+            />
+          )}
+        </div>
+      )}
     </Segment>
   );
 };
