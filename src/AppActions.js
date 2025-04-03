@@ -1,5 +1,5 @@
 import * as ActionTypes from "./AppConstants";
-import { fetchDataWithHeaders } from "container/Api";
+import { fetchDataWithHeaders, createData } from "container/Api";
 import cogoToast from "cogo-toast";
 import _ from "lodash";
 
@@ -38,4 +38,26 @@ export const fetchEvents = (queryData) => (dispatch) => {
 export const selectEvents = (events) => ({
   type: ActionTypes.SELECT_EVENTS,
   payload: events,
+});
+
+export const removeSelectedEvents = (events) => ({
+  type: ActionTypes.REMOVE_SELECTED_EVENTS,
+  payload: events,
+});
+
+const fetchEventDataAction = (id) => ({
+  type: ActionTypes.EVENT_FETCH,
+  payload: fetchDataWithHeaders(ActionTypes.eventUrl(id)),
+});
+
+export const fetchEvent = (id) => (dispatch) => {
+  dispatch({ type: `${ActionTypes.EVENT_FETCH}_PENDING` });
+  const response = dispatch(fetchEventDataAction(id));
+
+  response.catch((error) => errorNotification(error.response?.statusText));
+};
+
+export const exportEvents = (payload) => ({
+  type: "ActionTypes.EXPORT_EVENTS",
+  payload: createData(ActionTypes.eventsExportUrl(payload)),
 });

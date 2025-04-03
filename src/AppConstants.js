@@ -1,8 +1,11 @@
 export const EVENTS_FETCH = 'EVENTS_FETCH';
+export const EVENT_FETCH = 'EVENT_FETCH';
 export const EVENTS_TOTAL_COUNT = 'EVENTS_TOTAL_COUNT';
 export const SELECT_EVENTS = 'SELECT_EVENTS';
+export const REMOVE_SELECTED_EVENTS = 'REMOVE_SELECTED_EVENTS';
 export const eventsUrl = (queryData) => `/events${queryData}`;
-
+export const eventUrl = (id) => `/events/${id}`;
+export const eventsExportUrl = () => '/events/download';
 
 export const notificationMessages = {
   en: {

@@ -157,4 +157,15 @@
   .ui.tiny.pagination.menu {
     float: right;
   }
+
+  .table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+
+    .table-footer-item {
+      color: rgba(100, 116, 139, 1);
+    }
+  }
 }
