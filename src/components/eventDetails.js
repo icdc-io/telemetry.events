@@ -10,7 +10,6 @@ const CodeSnippet = React.lazy(() => import("container/CodeSnippet"));
 
 const mockEvent = {
   eventid: "1234567890111111111111111",
-  // eventName: "Event Name",
   eventUser: "Event User",
   eventDate: "Event Date",
   eventService: "Event Service",
@@ -24,9 +23,9 @@ const EventDetails = ({ t, history }) => {
 
   const cells = [
     { title: "id", value: mockEvent.eventid },
-    { title: "user", value: mockEvent.eventUser },
     { title: "date", value: mockEvent.eventDate },
     { title: "service", value: mockEvent.eventService },
+    { title: "user", value: mockEvent.eventUser },
     { title: "source", value: mockEvent.eventSourse },
   ];
   const copy = (value) => {

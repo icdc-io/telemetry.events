@@ -109,12 +109,11 @@
       background-color: white;
       padding: 8px 11px;
       color: #676767 !important;
+      cursor: pointer;
 
       &:not(:first-child) {
-        cursor: default;
-
         &:hover {
-          background-color: white;
+          background-color: rgb(238, 238, 238);
         }
       }
     }

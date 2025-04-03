@@ -275,4 +275,267 @@ export const mockJson = {
     ]
 }
 
+export const realMockJson = {
+    "resourceLogs": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "cloud.region",
+              "value": {
+                "stringValue": "dcz"
+              }
+            },
+            {
+              "key": "cloud.provider",
+              "value": {
+                "stringValue": "icdc"
+              }
+            }
+          ]
+        },
+        "scopeLogs": [
+          {
+            "scope": {
+              "name": "github.com/icdc-io/telemetry/reciever/compute/events",
+              "version": ""
+            },
+            "logRecords": [
+              {
+                "timeUnixNano": "1731507745221000000",
+                "observedTimeUnixNano": "1731507745221000000",
+                "eventName": "UNKNOWN",
+                "severityNumber": 0,
+                "attributes": [
+                  {
+                    "key": "compute.network.name",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.network.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "compute.provider.correlation_id",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.provider.event.id",
+                    "value": {
+                      "stringValue": "61169369"
+                    }
+                  },
+                  {
+                    "key": "cloud.pool.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "cloud.account.id",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.vm.name",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "resource.user.name",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.group.name",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.timestamp",
+                    "value": {
+                      "stringValue": "2024-11-13T14:22:29.471144Z"
+                    }
+                  },
+                  {
+                    "key": "compute.vm.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "compute.host.name",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.provider.principal",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "event.id",
+                    "value": {
+                      "stringValue": "44f15c48-6e2f-4f2b-a9c2-c0c279319342"
+                    }
+                  },
+                  {
+                    "key": "compute.host.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  }
+                ],
+                "body": {
+                  "stringValue": "Provider ovirt-provider-ovn synchronization started."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "cloud.region",
+              "value": {
+                "stringValue": "dcz"
+              }
+            },
+            {
+              "key": "cloud.provider",
+              "value": {
+                "stringValue": "icdc"
+              }
+            }
+          ]
+        },
+        "scopeLogs": [
+          {
+            "scope": {
+              "name": "github.com/icdc-io/telemetry/reciever/compute/events",
+              "version": ""
+            },
+            "logRecords": [
+              {
+                "timeUnixNano": "1731507445201000000",
+                "observedTimeUnixNano": "1731507445201000000",
+                "eventName": "UNKNOWN",
+                "severityNumber": 0,
+                "attributes": [
+                  {
+                    "key": "compute.network.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "event.id",
+                    "value": {
+                      "stringValue": "8429be36-1bd5-460a-994a-06a006388b9f"
+                    }
+                  },
+                  {
+                    "key": "compute.host.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "compute.provider.event.id",
+                    "value": {
+                      "stringValue": "61168079"
+                    }
+                  },
+                  {
+                    "key": "cloud.account.id",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.host.name",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "cloud.pool.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "compute.provider.principal",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.vm.id",
+                    "value": {
+                      "stringValue": "0"
+                    }
+                  },
+                  {
+                    "key": "resource.user.name",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.group.name",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.provider.correlation_id",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.vm.name",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.network.name",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  },
+                  {
+                    "key": "compute.timestamp",
+                    "value": {
+                      "stringValue": "2024-11-13T14:17:31.257691Z"
+                    }
+                  }
+                ],
+                "body": {
+                  "stringValue": "Provider ovirt-provider-ovn synchronization ended."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+
 
