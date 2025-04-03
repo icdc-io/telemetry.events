@@ -1,5 +1,5 @@
 import * as ActionTypes from "./AppConstants";
-import { fetchDataWithHeaders, createData } from "container/Api";
+import { fetchDataWithHeaders } from "container/Api";
 import cogoToast from "cogo-toast";
 import _ from "lodash";
 
@@ -56,8 +56,3 @@ export const fetchEvent = (id) => (dispatch) => {
 
   response.catch((error) => errorNotification(error.response?.statusText));
 };
-
-export const exportEvents = (payload) => ({
-  type: "ActionTypes.EXPORT_EVENTS",
-  payload: createData(ActionTypes.eventsExportUrl(payload)),
-});
