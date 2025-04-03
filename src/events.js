@@ -25,7 +25,7 @@ const Events = ({ t, store }) => {
 
   const dispatch = useDispatch();
 
-  const user = useSelector((state) => state.host.user);
+  const { role, account, location } = useSelector((state) => state.host.user);
 
   const [dateTimeInterval, setDateTimeInterval] = useState(initialDateTimeInterval);
   const [currentPage, setCurrentPage] = useState(1);
@@ -44,10 +44,12 @@ const Events = ({ t, store }) => {
           pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
           from: dateTimeInterval.startDate,
           to: dateTimeInterval.endDate,
+          sort: column,
+          order: direction,
         })
       )
     );
-  }, [user, dateTimeInterval, currentPage]);
+  }, [role, account, location, dateTimeInterval, currentPage, column, direction]);
 
   const handlePaginationChange = (e, { activePage }) => {
     setCurrentPage(activePage);
@@ -65,6 +67,8 @@ const Events = ({ t, store }) => {
         pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
         from: dateTimeInterval.startDate,
         to: dateTimeInterval.endDate,
+        sort: column,
+        order: direction,
       })
     );
   };
@@ -74,9 +78,6 @@ const Events = ({ t, store }) => {
     setDirection(direction === "ascending" ? "descending" : "ascending");
   };
 
-  console.log(column);
-  console.log(direction)
-  
   const clearFilters = () => {
     setDateTimeInterval(initialDateTimeInterval);
     setSearch("");
@@ -90,6 +91,8 @@ const Events = ({ t, store }) => {
             pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
             from: dateTimeInterval.startDate,
             to: dateTimeInterval.endDate,
+            sort: column,
+            order: direction,
           })
         )
       );

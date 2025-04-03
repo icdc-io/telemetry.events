@@ -1,32 +1,34 @@
-import React from "react";
+import React, { useEffect } from "react";
 import PropTypes from "prop-types";
 import _ from "lodash";
-import { withRouter } from "react-router-dom";
+import { withRouter, useParams } from "react-router-dom";
 import "./eventDetails.scss";
 import ButtonBack from "../general/ButtonBack";
-import { Segment, Divider } from "semantic-ui-react";
-import { mockJson } from "./mockJson";
+import { Segment, Divider, Loader } from "semantic-ui-react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchEvent } from "../AppActions";
 const CodeSnippet = React.lazy(() => import("container/CodeSnippet"));
 
-const mockEvent = {
-  eventid: "1234567890111111111111111",
-  eventUser: "Event User",
-  eventDate: "Event Date",
-  eventService: "Event Service",
-  eventSourse: "Event Sourse",
-};
-
 const EventDetails = ({ t, history }) => {
-  // const { event_id } = useParams();
+  const { event_id } = useParams();
 
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
+
+  window.goToRootRoute = () => history.push("/events");
+
+  const event = useSelector((state) => state.EventsStore.currentEvent);
+  const eventFetchStatus = useSelector((state) => state.EventsStore.eventFetchStatus);
+
+  useEffect(() => {
+    dispatch(fetchEvent(event_id));
+  }, [dispatch, event_id]);
 
   const cells = [
-    { title: "id", value: mockEvent.eventid },
-    { title: "date", value: mockEvent.eventDate },
-    { title: "service", value: mockEvent.eventService },
-    { title: "user", value: mockEvent.eventUser },
-    { title: "source", value: mockEvent.eventSourse },
+    { title: "id", value: event?.scopeLogs[0].logRecords[0].attributes?.find((attr) => attr.key === "event.id")?.value.stringValue },
+    { title: "date", value: event?.scopeLogs[0].logRecords[0].timeUnixNano },
+    { title: "service", value: event?.resource.attributes?.find((attr) => attr.key === "service.name")?.value.stringValue },
+    { title: "user", value: event?.scopeLogs[0].logRecords[0].attributes?.find((attr) => attr.key === "event.user.name")?.value.stringValue },
+    { title: "source", value: event?.resource.attributes?.find((attr) => attr.key === "cloud.resource_id")?.value.stringValue },
   ];
   const copy = (value) => {
     navigator.clipboard.writeText(value).catch((err) => {
@@ -37,22 +39,27 @@ const EventDetails = ({ t, history }) => {
   return (
     <div className="event-details">
       <ButtonBack back={t("back")} path={"/events"} />
-      <Segment>
-        <h3>Event Name</h3>
-        <h5>{t("details")}</h5>
-        <div className="event-details-info">
-          {cells.map((cell) => (
-            <div className="event-details-info-item" key={cell.title}>
-              <h4>{t(cell.title)}</h4>
-              <p>{cell.value}</p>
-            </div>
-          ))}
+      {eventFetchStatus === "pending" ? (
+        <div className="loader-wrapper">
+          <Loader active inline="centered" />
         </div>
-        <Divider />
-        <h5>{t("eventRecord")}</h5>
-        <p>{mockEvent.eventDescription}</p>
-        <CodeSnippet title={t("jsonView")} content={JSON.stringify(mockJson, null, 2)} copyFuncion={copy} />
-      </Segment>
+      ) : (
+        <Segment>
+          <h3>{event?.scopeLogs[0].logRecords[0].eventName}</h3>
+          <h5>{t("details")}</h5>
+          <div className="event-details-info">
+            {cells.map((cell) => (
+              <div className="event-details-info-item" key={cell.title}>
+                <h4>{t(cell.title)}</h4>
+                <p>{cell.value || "-"}</p>
+              </div>
+            ))}
+          </div>
+          <Divider />
+          <h4 className="event-details-info-title">{t("eventRecord")}</h4>
+          <CodeSnippet title={t("jsonView")} content={JSON.stringify(event, null, 2)} copyFuncion={copy} />
+        </Segment>
+      )}
     </div>
   );
 };

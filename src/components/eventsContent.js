@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "react-datepicker/dist/react-datepicker-cssmodules.css";
@@ -7,11 +7,13 @@ import { withRouter, Link } from "react-router-dom";
 import "./eventsContent.scss";
 import { Button, Checkbox, Input, Loader, Pagination, Segment, Table } from "semantic-ui-react";
 import { useDispatch, useSelector } from "react-redux";
-import { selectEvents } from "../AppActions";
+import { selectEvents, removeSelectedEvents } from "../AppActions";
 import { eventsListHeaders } from "../constants/initialData";
 import exportIcon from "../assets/exportIcon.svg";
 import external from "../assets/external.svg";
 import { DEFAULT_PER_PAGE } from "../events";
+import * as ActionTypes from "../AppConstants";
+import { createData } from "container/Api";
 
 const EventsContent = ({
   t,
@@ -40,14 +42,32 @@ const EventsContent = ({
   const selectedEvents = useSelector((state) => state.EventsStore.selectedEvents);
 
   const vendorDomain = window.location.origin.split(".").slice(-2).join(".");
-  const HELP_LINK = `https://docs.${vendorDomain}/${lang}/`; //todo add link
+  const HELP_LINK = `https://docs.${vendorDomain}/${lang}/telemetry`;
+
+  useEffect(() => {
+    if (events.length === events.filter((event) => selectedEvents.some((selected) => selected.eventId === event.eventId)).length) {
+      setIsSelectedAll(true);
+    } else {
+      setIsSelectedAll(false);
+    }
+  }, [events, selectedEvents]);
+
+  const exportEvents = async () => {
+    const data = await createData(ActionTypes.eventsExportUrl(), { ids: selectedEvents.map((event) => event.eventId) });
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "events.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
 
   const displayHeaders = eventsListHeaders.map((item, key) =>
     item.name === "checkbox" ? (
-      <Table.HeaderCell
-        key={key}
-        textAlign={item.name === "checkbox" ? "center" : "left"}
-      >
+      <Table.HeaderCell key={key} textAlign={item.name === "checkbox" ? "center" : "left"}>
         <Checkbox
           checked={isSelectedAll}
           onChange={(e, data) => {
@@ -55,7 +75,7 @@ const EventsContent = ({
             if (data.checked) {
               dispatch(selectEvents(events));
             } else {
-              dispatch(selectEvents([]));
+              dispatch(removeSelectedEvents(events));
             }
           }}
         />
@@ -78,12 +98,12 @@ const EventsContent = ({
   const tableCells = (event) => {
     const tableRow = eventsListHeaders.map((header, key) => {
       let content = event[header.name];
-
+      const isSelected = selectedEvents.some((selected) => selected.eventId === event.eventId);
       if (header.name === "checkbox") {
         content = (
           <div>
             <Checkbox
-              checked={selectedEvents.includes(event)}
+              checked={isSelected}
               onChange={(e, data) => {
                 if (data.checked) {
                   dispatch(selectEvents([...selectedEvents, event]));
@@ -96,8 +116,8 @@ const EventsContent = ({
         );
       }
 
-      if (header.name === "timestamp") {
-        const timestamp = event.timestamp;
+      if (header.name === "timeUnixNano") {
+        const timestamp = event.timeUnixNano;
         const milliseconds = timestamp / 1000000;
         const date = new Date(milliseconds);
         content = date.toLocaleString("en-US", {
@@ -118,7 +138,7 @@ const EventsContent = ({
       }
 
       return (
-        <Table.Cell key={key} textAlign={header.name !== "checkbox" ? "left" : "center"} width={header.width} >
+        <Table.Cell key={key} textAlign={header.name !== "checkbox" ? "left" : "center"} width={header.width}>
           {content || "—"}
         </Table.Cell>
       );
@@ -126,11 +146,14 @@ const EventsContent = ({
     return tableRow;
   };
 
-  const displayTableData = events.map((el, key) => (
-    <Table.Row key={key} className={selectedEvents.includes(el) ? "selected" : ""}>
-      {tableCells(el)}
-    </Table.Row>
-  ));
+  const displayTableData = events.map((el, key) => {
+    const isSelected = selectedEvents.some((selected) => selected.eventId === el.eventId);
+    return (
+      <Table.Row key={key} className={isSelected ? "selected" : ""}>
+        {tableCells(el)}
+      </Table.Row>
+    );
+  });
 
   const eventsNotFound = (
     <Table.Row className="events-not-found">
@@ -187,7 +210,7 @@ const EventsContent = ({
           </div>
         </section>
         <div style={{ display: "flex" }}>
-          <Button primary className="export-btn" disabled={selectedEvents.length === 0}>
+          <Button primary className="export-btn" onClick={exportEvents}>
             {t("export")} <img src={exportIcon} />
           </Button>
         </div>
@@ -204,14 +227,21 @@ const EventsContent = ({
             </Table.Header>
             <Table.Body>{events.length === 0 ? eventsNotFound : displayTableData}</Table.Body>
           </Table>
-          {eventsTotalCount > DEFAULT_PER_PAGE && (
-            <Pagination
-              activePage={currentPage}
-              size="tiny"
-              onPageChange={handlePaginationChange}
-              totalPages={Math.ceil(eventsTotalCount / DEFAULT_PER_PAGE)}
-            />
-          )}
+          <div className="table-footer">
+            <div className="table-footer-item">
+              <p>
+                {selectedEvents.length} {t("of")} {eventsTotalCount} {t("rowsSelected")}
+              </p>
+            </div>
+            {eventsTotalCount > DEFAULT_PER_PAGE && (
+              <Pagination
+                activePage={currentPage}
+                size="tiny"
+                onPageChange={handlePaginationChange}
+                totalPages={Math.ceil(eventsTotalCount / DEFAULT_PER_PAGE)}
+              />
+            )}
+          </div>
         </div>
       )}
     </Segment>
@@ -221,6 +251,18 @@ const EventsContent = ({
 EventsContent.propTypes = {
   t: PropTypes.func,
   history: PropTypes.any,
+  handlePaginationChange: PropTypes.func,
+  handleInputSearch: PropTypes.func,
+  clearFilters: PropTypes.func,
+  dateTimeInterval: PropTypes.object,
+  setDateTimeInterval: PropTypes.func,
+  isSelectedAll: PropTypes.bool,
+  setIsSelectedAll: PropTypes.func,
+  currentPage: PropTypes.number,
+  search: PropTypes.string,
+  column: PropTypes.string,
+  direction: PropTypes.string,
+  handleSort: PropTypes.func,
 };
 
 export default withRouter(EventsContent);

@@ -27,5 +27,9 @@ export const buildQueryData = (params) => {
       query.push(`filter[to]=${formattedCurrentDate}`);
     }
 
+    if (params.sort) {
+      query.push(`sort=${params.order === "ascending" ? "" : "-"}${params.sort}`);
+    }
+
     return `?${query.join("&")}`;
   }
