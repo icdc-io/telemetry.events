@@ -14,6 +14,7 @@ import external from "../assets/external.svg";
 import { DEFAULT_PER_PAGE } from "../events";
 import * as ActionTypes from "../AppConstants";
 import { createData } from "container/Api";
+import { formatDateToLocale } from "../utils/formatDate";
 
 const EventsContent = ({
   t,
@@ -45,7 +46,7 @@ const EventsContent = ({
   const HELP_LINK = `https://docs.${vendorDomain}/${lang}/telemetry`;
 
   useEffect(() => {
-    if (events.length === events.filter((event) => selectedEvents.some((selected) => selected.eventId === event.eventId)).length) {
+    if (events.length > 0 && events.length === events.filter((event) => selectedEvents.some((selected) => selected.eventId === event.eventId)).length) {
       setIsSelectedAll(true);
     } else {
       setIsSelectedAll(false);
@@ -69,6 +70,7 @@ const EventsContent = ({
     item.name === "checkbox" ? (
       <Table.HeaderCell key={key} textAlign={item.name === "checkbox" ? "center" : "left"}>
         <Checkbox
+          disabled={events.length === 0}
           checked={isSelectedAll}
           onChange={(e, data) => {
             setIsSelectedAll(data.checked);
@@ -117,16 +119,7 @@ const EventsContent = ({
       }
 
       if (header.name === "timeUnixNano") {
-        const timestamp = event.timeUnixNano;
-        const milliseconds = timestamp / 1000000;
-        const date = new Date(milliseconds);
-        content = date.toLocaleString("en-US", {
-          year: "numeric",
-          month: "short",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        });
+        content = formatDateToLocale(event.timeUnixNano);
       }
 
       if (header.name === "eventName") {

@@ -7,6 +7,7 @@ import ButtonBack from "../general/ButtonBack";
 import { Segment, Divider, Loader } from "semantic-ui-react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchEvent } from "../AppActions";
+import { formatDateToLocale } from "../utils/formatDate";
 const CodeSnippet = React.lazy(() => import("container/CodeSnippet"));
 
 const EventDetails = ({ t, history }) => {
@@ -27,8 +28,8 @@ const EventDetails = ({ t, history }) => {
     { title: "id", value: event?.scopeLogs[0].logRecords[0].attributes?.find((attr) => attr.key === "event.id")?.value.stringValue },
     { title: "date", value: event?.scopeLogs[0].logRecords[0].timeUnixNano },
     { title: "service", value: event?.resource.attributes?.find((attr) => attr.key === "service.name")?.value.stringValue },
-    { title: "user", value: event?.scopeLogs[0].logRecords[0].attributes?.find((attr) => attr.key === "event.user.name")?.value.stringValue },
-    { title: "source", value: event?.resource.attributes?.find((attr) => attr.key === "cloud.resource_id")?.value.stringValue },
+    { title: "user", value: event?.resource.attributes?.find((attr) => attr.key === "user.name")?.value.stringValue },
+    { title: "resource", value: event?.resource.attributes?.find((attr) => attr.key === "cloud.resource_id")?.value.stringValue },
   ];
   const copy = (value) => {
     navigator.clipboard.writeText(value).catch((err) => {
@@ -51,7 +52,7 @@ const EventDetails = ({ t, history }) => {
             {cells.map((cell) => (
               <div className="event-details-info-item" key={cell.title}>
                 <h4>{t(cell.title)}</h4>
-                <p>{cell.value || "-"}</p>
+                <p>{cell.title === "date" ? formatDateToLocale(cell.value) : cell.value || "-"}</p>
               </div>
             ))}
           </div>
