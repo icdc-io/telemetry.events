@@ -5,7 +5,7 @@ import "react-datepicker/dist/react-datepicker-cssmodules.css";
 import PropTypes from "prop-types";
 import { withRouter, Link } from "react-router-dom";
 import "./eventsContent.scss";
-import { Button, Checkbox, Input, Loader, Pagination, Segment, Table } from "semantic-ui-react";
+import { Button, Checkbox, Input, Loader, Pagination, Popup, Segment, Table } from "semantic-ui-react";
 import { useDispatch, useSelector } from "react-redux";
 import { selectEvents, removeSelectedEvents } from "../AppActions";
 import { eventsListHeaders } from "../constants/initialData";
@@ -14,7 +14,7 @@ import external from "../assets/external.svg";
 import { DEFAULT_PER_PAGE } from "../events";
 import * as ActionTypes from "../AppConstants";
 import { createData } from "container/Api";
-import { formatDateToLocale } from "../utils/formatDate";
+import { formatDateToDateRange, formatDateToLocale, getDifferentHours } from "../utils/formatDate";
 
 const EventsContent = ({
   t,
@@ -119,7 +119,16 @@ const EventsContent = ({
       }
 
       if (header.name === "timeUnixNano") {
-        content = formatDateToLocale(event.timeUnixNano);
+        const { diffHours } = getDifferentHours(event.timeUnixNano);
+        const timeRange = formatDateToDateRange(event.timeUnixNano, t, lang);
+        const localeDate = formatDateToLocale(event.timeUnixNano, lang);
+
+        content =
+          diffHours < 24 ? (
+            <Popup content={localeDate} trigger={<p>{timeRange}</p>} inverted />
+          ) : (
+            timeRange
+          );
       }
 
       if (header.name === "eventName") {
@@ -182,9 +191,11 @@ const EventsContent = ({
             startDate={dateTimeInterval.startDate}
             endDate={dateTimeInterval.endDate}
             onChange={(date) => setDateTimeInterval({ ...dateTimeInterval, startDate: date })}
-            placeholderText="From"
+            placeholderText={t("from")}
             showTimeSelect
-            dateFormat="Pp"
+            timeIntervals={5}
+            dateFormat="MM/dd/yyyy HH:mm"
+            timeFormat="HH:mm"
           />
           <DatePicker
             className="datetime-picker"
@@ -193,9 +204,11 @@ const EventsContent = ({
             endDate={dateTimeInterval.endDate}
             startDate={dateTimeInterval.startDate}
             onChange={(date) => setDateTimeInterval({ ...dateTimeInterval, endDate: date })}
-            placeholderText="To"
+            placeholderText={t("to")}
             showTimeSelect
-            dateFormat="Pp"
+            timeIntervals={5}
+            dateFormat="MM/dd/yyyy HH:mm"
+            timeFormat="HH:mm"
           />
 
           <div className="clear-filters" onClick={clearFilters}>

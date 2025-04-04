@@ -19,6 +19,7 @@ const EventDetails = ({ t, history }) => {
 
   const event = useSelector((state) => state.EventsStore.currentEvent);
   const eventFetchStatus = useSelector((state) => state.EventsStore.eventFetchStatus);
+  const lang = useSelector((state) => state.host.lang);
 
   useEffect(() => {
     dispatch(fetchEvent(event_id));
@@ -52,13 +53,13 @@ const EventDetails = ({ t, history }) => {
             {cells.map((cell) => (
               <div className="event-details-info-item" key={cell.title}>
                 <h4>{t(cell.title)}</h4>
-                <p>{cell.title === "date" ? formatDateToLocale(cell.value) : cell.value || "-"}</p>
+                <p>{cell.title === "date" ? formatDateToLocale(cell.value, lang) : cell.value || "-"}</p>
               </div>
             ))}
           </div>
           <Divider />
           <h4 className="event-details-info-title">{t("eventRecord")}</h4>
-          <CodeSnippet title={t("jsonView")} content={JSON.stringify(event, null, 2)} copyFuncion={copy} />
+          <CodeSnippet title={t("jsonView")} content={JSON.stringify(event, null, 2)} copyFuncion={copy} copyMessage={t("copied")} />
         </Segment>
       )}
     </div>
