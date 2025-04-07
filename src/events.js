@@ -35,20 +35,20 @@ const Events = ({ t, store }) => {
   const [direction, setDirection] = useState(null);
   const [column, setColumn] = useState(null);
 
+  const getQueryParams = () => {
+    return buildQueryData({
+      search: search,
+      pageLimit: DEFAULT_PER_PAGE,
+      pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
+      from: dateTimeInterval.startDate,
+      to: dateTimeInterval.endDate,
+      sort: column,
+      order: direction,
+    });
+  };
+
   useEffect(() => {
-    dispatch(
-      fetchEvents(
-        buildQueryData({
-          search: search,
-          pageLimit: DEFAULT_PER_PAGE,
-          pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
-          from: dateTimeInterval.startDate,
-          to: dateTimeInterval.endDate,
-          sort: column,
-          order: direction,
-        })
-      )
-    );
+    dispatch(fetchEvents(getQueryParams()));
   }, [role, account, location, dateTimeInterval, currentPage, column, direction]);
 
   const handlePaginationChange = (e, { activePage }) => {
@@ -58,19 +58,7 @@ const Events = ({ t, store }) => {
   const handleInputSearch = (e) => {
     setSearch(e.target.value);
     setCurrentPage(1);
-
-    debouncedFetchEvents(
-      dispatch,
-      buildQueryData({
-        search: e.target.value,
-        pageLimit: DEFAULT_PER_PAGE,
-        pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
-        from: dateTimeInterval.startDate,
-        to: dateTimeInterval.endDate,
-        sort: column,
-        order: direction,
-      })
-    );
+    debouncedFetchEvents(dispatch, getQueryParams());
   };
 
   const handleSort = (column) => {
@@ -83,19 +71,7 @@ const Events = ({ t, store }) => {
     setSearch("");
     if (dateTimeInterval.startDate || dateTimeInterval.endDate || search) {
       setCurrentPage(1);
-      dispatch(
-        fetchEvents(
-          buildQueryData({
-            search: search,
-            pageLimit: DEFAULT_PER_PAGE,
-            pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
-            from: dateTimeInterval.startDate,
-            to: dateTimeInterval.endDate,
-            sort: column,
-            order: direction,
-          })
-        )
-      );
+      dispatch(fetchEvents(getQueryParams()));
     }
   };
 
@@ -121,6 +97,7 @@ const Events = ({ t, store }) => {
                 column={column}
                 direction={direction}
                 handleSort={handleSort}
+                getQueryParams={getQueryParams}
               />
             )}
           />

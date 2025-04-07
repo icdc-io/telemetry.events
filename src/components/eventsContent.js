@@ -5,9 +5,9 @@ import "react-datepicker/dist/react-datepicker-cssmodules.css";
 import PropTypes from "prop-types";
 import { withRouter, Link } from "react-router-dom";
 import "./eventsContent.scss";
-import { Button, Checkbox, Input, Loader, Pagination, Popup, Segment, Table } from "semantic-ui-react";
+import { Button, Checkbox, Icon, Input, Loader, Pagination, Popup, Segment, Table } from "semantic-ui-react";
 import { useDispatch, useSelector } from "react-redux";
-import { selectEvents, removeSelectedEvents } from "../AppActions";
+import { selectEvents, removeSelectedEvents, fetchEvents } from "../AppActions";
 import { eventsListHeaders } from "../constants/initialData";
 import exportIcon from "../assets/exportIcon.svg";
 import external from "../assets/external.svg";
@@ -31,6 +31,7 @@ const EventsContent = ({
   column,
   direction,
   handleSort,
+  getQueryParams,
 }) => {
   window.goToRootRoute = () => history.push("/events");
 
@@ -123,12 +124,7 @@ const EventsContent = ({
         const timeRange = formatDateToDateRange(event.timeUnixNano, t, lang);
         const localeDate = formatDateToLocale(event.timeUnixNano, lang);
 
-        content =
-          diffHours < 24 ? (
-            <Popup content={localeDate} trigger={<p>{timeRange}</p>} inverted />
-          ) : (
-            timeRange
-          );
+        content = diffHours < 24 ? <Popup content={localeDate} trigger={<p>{timeRange}</p>} inverted /> : timeRange;
       }
 
       if (header.name === "eventName") {
@@ -216,6 +212,11 @@ const EventsContent = ({
           </div>
         </section>
         <div style={{ display: "flex" }}>
+          <Button icon basic color="blue" disabled={eventsFetchStatus === "pending"} onClick={() => {
+            dispatch(fetchEvents(getQueryParams()));
+          }}>
+            <Icon name="refresh" size="large" />
+          </Button>
           <Button primary className="export-btn" onClick={exportEvents}>
             {t("export")} <img src={exportIcon} />
           </Button>
