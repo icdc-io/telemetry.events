@@ -5,7 +5,7 @@ export const SELECT_EVENTS = 'SELECT_EVENTS';
 export const REMOVE_SELECTED_EVENTS = 'REMOVE_SELECTED_EVENTS';
 export const eventsUrl = (queryData) => `/events${queryData}`;
 export const eventUrl = (id) => `/events/${id}`;
-export const eventsExportUrl = () => '/events/download';
+export const eventsExportUrl = (queryData) => `/events/download${queryData}`;
 
 export const notificationMessages = {
   en: {

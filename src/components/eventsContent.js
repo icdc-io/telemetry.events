@@ -15,6 +15,7 @@ import { DEFAULT_PER_PAGE } from "../events";
 import * as ActionTypes from "../AppConstants";
 import { createData } from "container/Api";
 import { formatDateToDateRange, formatDateToLocale, getDifferentHours } from "../utils/formatDate";
+import { buildExportQueryData } from "../utils/buildQueryData";
 
 const EventsContent = ({
   t,
@@ -55,7 +56,7 @@ const EventsContent = ({
   }, [events, selectedEvents]);
 
   const exportEvents = async () => {
-    const data = await createData(ActionTypes.eventsExportUrl(), { ids: selectedEvents.map((event) => event.eventId) });
+    const data = await createData(ActionTypes.eventsExportUrl(buildExportQueryData(dateTimeInterval)), { ids: selectedEvents.map((event) => event.eventId) });
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
