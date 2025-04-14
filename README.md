@@ -6,7 +6,7 @@ _________________________
 
 env='DEVELOPMENT":
 
-npm run start - run on port 8082
+npm run dev - run on port 8046
 
 _________________________
 
