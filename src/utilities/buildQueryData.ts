@@ -37,28 +37,3 @@ export const buildQueryData = (params: QueryParamsType): QueryObjectType => {
 
 	return queryObject;
 };
-
-// export const buildExportQueryData = (params) => {
-//   const query = [];
-
-//   const currentDate = new Date();
-//   const pastDate = new Date(currentDate);
-//   pastDate.setDate(currentDate.getDate() - 90);
-
-//   const formattedCurrentDate = formatDateToIso(currentDate);
-//   const formattedPastDate = formatDateToIso(pastDate);
-
-//   if (params.from) {
-//     query.push(`filter[from]=${formatDateToIso(params.from)}`);
-//   } else {
-//     query.push(`filter[from]=${formattedPastDate}`);
-//   }
-
-//   if (params.to) {
-//     query.push(`filter[to]=${formatDateToIso(params.to)}`);
-//   } else {
-//     query.push(`filter[to]=${formattedCurrentDate}`);
-//   }
-
-//   return `?${query.join("&")}`;
-// };

@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { getAppId } from "container/Api";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import "./App.scss";
 import { createJsonData } from "container/Api";
 import { useAppSelector } from "container/ReduxActions";
@@ -173,7 +173,7 @@ const Events = () => {
 					}
 				/>
 				<Route path={"/:eventId"} element={<EventDetails />} />
-				{/* <Route path="*" element={<Navigate to={"/"} replace />} /> */}
+				<Route path="*" element={<Navigate to={"/"} replace />} />
 			</Routes>
 		</div>
 	);

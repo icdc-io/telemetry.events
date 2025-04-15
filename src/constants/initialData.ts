@@ -14,19 +14,43 @@ export enum SortDirection {
 	DESCENDING = "descending",
 }
 
+export enum ExtendedEventFields {
+	TIME_UNIX_NANO = "timeUnixNano",
+	EVENT_ID = "eventId",
+	EVENT_NAME = "eventName",
+	RESOURCE_USER_NAME = "resource.user.name",
+	RESOURCE_SERVICE_NAME = "resource.service.name",
+	RESOURCE_CLOUD_RESOURCE_ID = "resource.cloud.resource_id",
+}
+
 export const eventsListHeaders: EventsListHeadersType[] = [
 	{ name: "checkbox", headerName: "", sortable: false, width: 1 },
-	{ name: "eventName", headerName: "name", sortable: true, width: 3 },
-	{ name: "timeUnixNano", headerName: "date", sortable: true, width: 3 },
-	{ name: "resource.user.name", headerName: "user", sortable: true, width: 2 },
 	{
-		name: "resource.service.name",
+		name: ExtendedEventFields.EVENT_NAME,
+		headerName: "name",
+		sortable: true,
+		width: 3,
+	},
+	{
+		name: ExtendedEventFields.TIME_UNIX_NANO,
+		headerName: "date",
+		sortable: true,
+		width: 3,
+	},
+	{
+		name: ExtendedEventFields.RESOURCE_USER_NAME,
+		headerName: "user",
+		sortable: true,
+		width: 2,
+	},
+	{
+		name: ExtendedEventFields.RESOURCE_SERVICE_NAME,
 		headerName: "service",
 		sortable: true,
 		width: 1,
 	},
 	{
-		name: "resource.cloud.resource_id",
+		name: ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_ID,
 		headerName: "resource",
 		sortable: true,
 		width: 2,
@@ -82,14 +106,7 @@ export type ResourceLogType = ResourceAttributes & {
 export type EventsType = {
 	resourceLogs: Array<ResourceLogType>;
 };
-export enum ExtendedEventFields {
-	TIME_UNIX_NANO = "timeUnixNano",
-	EVENT_ID = "eventId",
-	EVENT_NAME = "eventName",
-	RESOURCE_USER_NAME = "resource.user.name",
-	RESOURCE_SERVICE_NAME = "resource.service.name",
-	RESOURCE_CLOUD_RESOURCE_ID = "resource.cloud.resource_id",
-}
+
 export type ProcessedResourceLogType = {
 	[ExtendedEventFields.TIME_UNIX_NANO]: string;
 	[ExtendedEventFields.EVENT_ID]: string;
