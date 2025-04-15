@@ -1,8 +1,6 @@
 const { dependencies } = require("./package.json");
 
-const isEnvProduction = process.env.NODE_ENV === "production";
-
-module.exports = {
+export const mfConfig = {
 	name: "telemetry_events",
 	filename: "remoteEntry.js",
 	exposes: {

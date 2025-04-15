@@ -3,8 +3,7 @@ import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
 import { pluginSass } from "@rsbuild/plugin-sass";
 import Dotenv from "dotenv-webpack";
-//@ts-ignore
-import mfConfig from "./modulefederation.config";
+import { mfConfig } from "./module-federation.config";
 
 const ENV_PATTERN = /REACT_APP_/;
 const stringifiedEnvVars = Object.keys(process.env)

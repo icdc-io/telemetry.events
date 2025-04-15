@@ -5,6 +5,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import "./App.scss";
 import { createJsonData } from "container/Api";
 import { useAppSelector } from "container/ReduxActions";
+import type { RootState } from "container/compiled-types/src/redux/store";
 import { eventsExportPath } from "./AppConstants";
 import EventDetails from "./components/EventDetails";
 import EventsList from "./components/EventsList";
@@ -23,7 +24,7 @@ const Events = () => {
 	const queryClient = useQueryClient();
 	const location = useLocation();
 
-	const user = useAppSelector((state) => state.host.user);
+	const user = useAppSelector((state: RootState) => state.host.user);
 
 	useEffect(() => {
 		return () => {
