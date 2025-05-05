@@ -36,9 +36,7 @@ type EventsListPropsType = {
 	direction: SortDirection | null;
 	column: string | null;
 	startDate: Date | null;
-	setStartDate: (startDate: Date | null) => void;
 	endDate: Date | null;
-	setEndDate: (endDate: Date | null) => void;
 	currentPage: number;
 	setCurrentPage: (currentPage: number) => void;
 	isSelectedAll: boolean;
@@ -54,6 +52,9 @@ type EventsListPropsType = {
 	totalCount: string;
 	handleSort: (column: string) => void;
 	exportEvents: () => void;
+	handleStartAndEndDate: (
+		dateField: "startDate" | "endDate",
+	) => (date: Date | null) => void;
 };
 
 const EventsList = ({
@@ -61,9 +62,7 @@ const EventsList = ({
 	direction,
 	column,
 	startDate,
-	setStartDate,
 	endDate,
-	setEndDate,
 	currentPage,
 	setCurrentPage,
 	handleInputSearch,
@@ -79,6 +78,7 @@ const EventsList = ({
 	totalCount,
 	handleSort,
 	exportEvents,
+	handleStartAndEndDate,
 }: EventsListPropsType) => {
 	const { t, i18n } = useTranslation();
 
@@ -234,13 +234,13 @@ const EventsList = ({
 					/>
 					<DateTimePicker
 						value={startDate}
-						onChange={setStartDate}
+						onChange={handleStartAndEndDate("startDate")}
 						className="w-[280px]"
 						placeholder={t("from")}
 					/>
 					<DateTimePicker
 						value={endDate}
-						onChange={setEndDate}
+						onChange={handleStartAndEndDate("endDate")}
 						className="w-[280px]"
 						placeholder={t("to")}
 					/>

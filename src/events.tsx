@@ -139,6 +139,18 @@ const Events = () => {
 		setCurrentPage(1);
 	};
 
+	const handleStartAndEndDate =
+		(dateField: "startDate" | "endDate") => (date: Date | null) => {
+			if (date) {
+				if (dateField === "startDate") {
+					setStartDate(date);
+				} else {
+					setEndDate(date);
+				}
+				setCurrentPage(1);
+			}
+		};
+
 	return (
 		<div className="telemetry_events">
 			<Routes>
@@ -152,9 +164,7 @@ const Events = () => {
 							direction={direction}
 							column={column}
 							startDate={startDate}
-							setStartDate={setStartDate}
 							endDate={endDate}
-							setEndDate={setEndDate}
 							currentPage={currentPage}
 							setCurrentPage={setCurrentPage}
 							events={events?.resourceLogs}
@@ -169,6 +179,7 @@ const Events = () => {
 							totalCount={events?.total}
 							handleSort={handleSort}
 							exportEvents={exportEvents}
+							handleStartAndEndDate={handleStartAndEndDate}
 						/>
 					}
 				/>
