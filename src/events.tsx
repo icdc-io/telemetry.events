@@ -44,6 +44,7 @@ const Events = () => {
 	>([]);
 	const [direction, setDirection] = useState<SortDirection | null>(null);
 	const [column, setColumn] = useState<string | null>(null);
+	const [isAwaitFetching, setIsAwaitFetching] = useState<boolean>(false);
 
 	const defaultTimeRange = useMemo(() => {
 		const currentDate = new Date();
@@ -105,13 +106,18 @@ const Events = () => {
 
 	const debouncedRefetch = useCallback(
 		debounce(() => {
+			setIsAwaitFetching(false);
 			refetch();
 		}, 1000),
 		[refetch],
 	);
 
 	useEffect(() => {
-		if (search || startDate || endDate) debouncedRefetch();
+		if (search || startDate || endDate) {
+			debouncedRefetch();
+		} else {
+			setIsAwaitFetching(false);
+		}
 	}, [search, startDate, endDate]);
 
 	useEffect(() => {
@@ -119,6 +125,7 @@ const Events = () => {
 	}, [direction, currentPage, user]);
 
 	const handleInputSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+		setIsAwaitFetching(true);
 		setSearch(e.target.value);
 		setCurrentPage(1);
 	};
@@ -142,6 +149,7 @@ const Events = () => {
 	const handleStartAndEndDate =
 		(dateField: "startDate" | "endDate") => (date: Date | null) => {
 			if (date) {
+				setIsAwaitFetching(true);
 				if (dateField === "startDate") {
 					setStartDate(date);
 				} else {
@@ -169,7 +177,7 @@ const Events = () => {
 							setCurrentPage={setCurrentPage}
 							events={events?.resourceLogs}
 							refetch={refetch}
-							isFetching={isFetching}
+							isFetching={isFetching || isAwaitFetching}
 							isError={isError}
 							handleClearFilters={handleClearFilters}
 							isSelectedAll={isSelectedAll}
