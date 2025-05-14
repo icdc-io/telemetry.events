@@ -106,6 +106,10 @@ export type ResourceLogType = ResourceAttributes & {
 export type EventsType = {
 	resourceLogs: Array<ResourceLogType>;
 };
+export type EventsResponseType = {
+	data: EventsType;
+	total: number;
+};
 
 export type ProcessedResourceLogType = {
 	[ExtendedEventFields.TIME_UNIX_NANO]: string;

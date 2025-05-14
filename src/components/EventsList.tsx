@@ -84,6 +84,7 @@ const EventsList = ({
 
 	if (isError) return <ErrorScreen />;
 
+	const isNoEvents = events?.length === 0;
 	const vendorDomain = window.location.origin.split(".").slice(-2).join(".");
 	const HELP_LINK = `https://docs.${vendorDomain}/${i18n.language}/telemetry`;
 
@@ -119,7 +120,7 @@ const EventsList = ({
 				key={key}
 				sorted={column === header.name ? direction : null}
 				onSort={() => {
-					if (header.sortable) {
+					if (header.sortable && !isNoEvents) {
 						handleSort(header.name);
 					}
 				}}
@@ -210,6 +211,16 @@ const EventsList = ({
 		},
 	);
 
+	const eventsNotFound = (
+		<TableRow className="hover:bg-transparent">
+			<TableCell colSpan="8">
+				<div className="flex items-center justify-center">
+					<p className="text-center text-lg p-4">{t("noEvents")}</p>
+				</div>
+			</TableCell>
+		</TableRow>
+	);
+
 	return (
 		<Segment>
 			<TitleWithCounter title={t("events")} counter={totalCount} />
@@ -273,12 +284,15 @@ const EventsList = ({
 						<TableHeader>
 							<TableRow>{displayHeaders}</TableRow>
 						</TableHeader>
-						<TableBody>{eventsList}</TableBody>
+						<TableBody>{isNoEvents ? eventsNotFound : eventsList}</TableBody>
 					</Table>
 					<div className="flex justify-between items-center mt-4">
-						<p className="color--grey w-full">
-							{selectedEvents.length} {t("of")} {totalCount} {t("rowsSelected")}
-						</p>
+						{!isNoEvents && (
+							<p className="color--grey w-full">
+								{selectedEvents.length} {t("of")} {totalCount}{" "}
+								{t("rowsSelected")}
+							</p>
+						)}
 						<Paginator
 							currentPage={currentPage}
 							totalPages={Math.ceil(Number(totalCount) / DEFAULT_PER_PAGE)}

@@ -1,7 +1,10 @@
 import { getFullPath } from "@/AppConstants";
 import { EVENTS_URL } from "@/AppConstants";
-import { type EventsType, ExtendedEventFields } from "@/constants/initialData";
-import type { ResourceLogType } from "@/constants/initialData";
+import { ExtendedEventFields } from "@/constants/initialData";
+import type {
+	EventsResponseType,
+	ResourceLogType,
+} from "@/constants/initialData";
 import type { QueryObjectType } from "@/utilities/buildQueryData";
 import { useFetchData } from "container/Api";
 
@@ -13,9 +16,9 @@ export const getEventsList = (
 		endpoint: getFullPath(EVENTS_URL),
 		params: queryParams,
 		...options,
-		select: (events: EventsType) => ({
-			...events,
-			resourceLogs: events.resourceLogs.map((log: ResourceLogType) => ({
+		select: (events: EventsResponseType) => ({
+			total: events.total,
+			resourceLogs: events.data.resourceLogs.map((log: ResourceLogType) => ({
 				...log,
 				[ExtendedEventFields.TIME_UNIX_NANO]:
 					log.scopeLogs[0].logRecords[0].timeUnixNano,
