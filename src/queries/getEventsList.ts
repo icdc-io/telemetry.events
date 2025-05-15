@@ -38,6 +38,10 @@ export const getEventsList = (
 					log.resource.attributes?.find(
 						(attr) => attr.key === "cloud.resource_id",
 					)?.value.stringValue,
+				[ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_NAME]:
+					log.resource.attributes?.find(
+						(attr) => attr.key === "cloud.resource_name",
+					)?.value.stringValue,
 			})),
 		}),
 	});

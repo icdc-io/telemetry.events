@@ -21,6 +21,7 @@ export enum ExtendedEventFields {
 	RESOURCE_USER_NAME = "resource.user.name",
 	RESOURCE_SERVICE_NAME = "resource.service.name",
 	RESOURCE_CLOUD_RESOURCE_ID = "resource.cloud.resource_id",
+	RESOURCE_CLOUD_RESOURCE_NAME = "resource.cloud.resource_name",
 }
 
 export const eventsListHeaders: EventsListHeadersType[] = [
@@ -50,7 +51,7 @@ export const eventsListHeaders: EventsListHeadersType[] = [
 		width: 1,
 	},
 	{
-		name: ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_ID,
+		name: ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_NAME,
 		headerName: "resource",
 		sortable: true,
 		width: 2,
@@ -118,4 +119,5 @@ export type ProcessedResourceLogType = {
 	[ExtendedEventFields.RESOURCE_USER_NAME]: string;
 	[ExtendedEventFields.RESOURCE_SERVICE_NAME]: string;
 	[ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_ID]: string;
+	[ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_NAME]: string;
 } & ResourceLogType;

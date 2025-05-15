@@ -1,5 +1,6 @@
 import {
 	DEFAULT_PER_PAGE,
+	ExtendedEventFields,
 	type ProcessedResourceLogType,
 	type SortDirection,
 	eventsListHeaders,
@@ -28,6 +29,7 @@ import {
 } from "container/Table";
 import { TitleWithCounter } from "container/TitleWithCounter";
 import { FileJson, RefreshCw, SquareArrowOutUpRight } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
@@ -81,6 +83,17 @@ const EventsList = ({
 	handleStartAndEndDate,
 }: EventsListPropsType) => {
 	const { t, i18n } = useTranslation();
+	const [copiedIdFromEvent, setCopiedIdFromEvent] = useState<string | null>(
+		null,
+	);
+
+	const handleCopy = (eventId: string, resourceId: string) => {
+		navigator.clipboard.writeText(resourceId);
+		setCopiedIdFromEvent(eventId);
+		setTimeout(() => {
+			setCopiedIdFromEvent(null);
+		}, 3000);
+	};
 
 	if (isError) return <ErrorScreen />;
 
@@ -100,7 +113,13 @@ const EventsList = ({
 					onCheckedChange={(checked: boolean) => {
 						setIsSelectedAll(checked);
 						if (checked) {
-							setSelectedEvents([...selectedEvents, ...events]);
+							const newEvents = events.filter(
+								(event) =>
+									!selectedEvents.some(
+										(selected) => selected.eventId === event.eventId,
+									),
+							);
+							setSelectedEvents([...selectedEvents, ...newEvents]);
 						} else {
 							setSelectedEvents(
 								selectedEvents.filter(
@@ -184,6 +203,29 @@ const EventsList = ({
 					</Link>
 				);
 			}
+
+			if (header.name === ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_NAME) {
+				const resourceId =
+					event[ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_ID];
+				content = (
+					<div className="flex items-center gap-2">
+						<Link to={""}>{content}</Link>
+						<Popup content={resourceId}>
+							<div
+								className="cursor-pointer bg-gray-100 p-1 rounded-md"
+								onClick={() =>
+									handleCopy(event[ExtendedEventFields.EVENT_ID], resourceId)
+								}
+							>
+								{copiedIdFromEvent === event[ExtendedEventFields.EVENT_ID]
+									? t("copied")
+									: t("copyId")}
+							</div>
+						</Popup>
+					</div>
+				);
+			}
+
 			return (
 				<TableCell
 					key={header.name}
@@ -270,9 +312,20 @@ const EventsList = ({
 					>
 						<RefreshCw size={20} />
 					</Button>
-					<Button onClick={exportEvents}>
-						{t("export")} <FileJson size={20} className="ml-2" />
-					</Button>
+					{isNoEvents || isFetching ? (
+						<Popup content={t("noEventsToExport")}>
+							<div>
+								<Button disabled>
+									{t("export")} <FileJson size={20} className="ml-2" />
+								</Button>
+							</div>
+						</Popup>
+					) : (
+						<Button onClick={exportEvents}>
+							{`${t("export")} ${selectedEvents.length > 0 ? selectedEvents.length : t("all")}`}
+							<FileJson size={20} className="ml-2" />
+						</Button>
+					)}
 				</div>
 			</div>
 
