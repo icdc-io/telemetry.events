@@ -7,7 +7,7 @@ import { createJsonData } from "container/Api";
 import { useAppSelector } from "container/ReduxActions";
 import type { RootState } from "container/compiled-types/src/redux/store";
 import { eventsExportPath } from "./AppConstants";
-import EventDetails from "./components/EventDetails";
+import EventDetails from "./components/EventDetails/EventDetails";
 import EventsList from "./components/EventsList";
 import {
 	DEFAULT_PER_PAGE,
