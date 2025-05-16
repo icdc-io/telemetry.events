@@ -27,6 +27,10 @@ export const getEventsList = (
 				[ExtendedEventFields.RESOURCE_USER_NAME]: log.resource.attributes?.find(
 					(attr) => attr.key === "user.name",
 				)?.value.stringValue,
+				[ExtendedEventFields.EVENT_USER_NAME]:
+					log.scopeLogs[0].logRecords[0].attributes?.find(
+						(attr) => attr.key === "event.user.name",
+					)?.value.stringValue,
 				[ExtendedEventFields.EVENT_ID]:
 					log.scopeLogs[0].logRecords[0].attributes?.find(
 						(attr) => attr.key === "event.id",

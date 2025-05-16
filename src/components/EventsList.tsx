@@ -207,7 +207,7 @@ const EventsList = ({
 			if (header.name === ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_NAME) {
 				const resourceId =
 					event[ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_ID];
-				content = (
+				content = content ? (
 					<div className="flex items-center gap-2">
 						<Link to={""}>{content}</Link>
 						<Popup content={resourceId}>
@@ -223,6 +223,8 @@ const EventsList = ({
 							</div>
 						</Popup>
 					</div>
+				) : (
+					"—"
 				);
 			}
 
@@ -230,8 +232,9 @@ const EventsList = ({
 				<TableCell
 					key={header.name}
 					className={header.name === "checkbox" ? "text-center" : "text-left"}
+					width={header.width}
 				>
-					{content}
+					{content || "—"}
 				</TableCell>
 			);
 		});
