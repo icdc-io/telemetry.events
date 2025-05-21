@@ -97,7 +97,7 @@ const EventDetails = () => {
 					title: "resourceId",
 					value: getAttributeValue(resource.attributes, "cloud.resource_id"),
 					withCopyButton: true,
-					isLink: true,
+					link: getAttributeValue(resource.attributes, "cloud.resource_link"),
 				},
 			],
 		};

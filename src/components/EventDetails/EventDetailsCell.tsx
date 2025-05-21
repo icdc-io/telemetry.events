@@ -6,7 +6,7 @@ export type EventDetailsCellProps = {
 	title: string;
 	value: string | number | undefined;
 	isDate?: boolean;
-	isLink?: boolean;
+	link?: string;
 	withCopyButton?: boolean;
 };
 
@@ -14,7 +14,7 @@ const EventDetailsCell = ({
 	title,
 	value,
 	isDate,
-	isLink,
+	link,
 	withCopyButton,
 }: EventDetailsCellProps) => {
 	const { t, i18n } = useTranslation();
@@ -30,9 +30,9 @@ const EventDetailsCell = ({
 			);
 		}
 
-		if (isLink) {
+		if (link) {
 			return (
-				<a href={"/"} target="_blank" rel="noreferrer" className="mt-2">
+				<a href={link} target="_blank" rel="noreferrer" className="mt-2">
 					{String(value)}
 				</a>
 			);

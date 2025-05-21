@@ -207,11 +207,19 @@ const EventsList = ({
 			if (header.name === ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_NAME) {
 				const resourceId =
 					event[ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_ID];
+
+				const resourceLink =
+					event[ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_LINK];
+
 				content = content ? (
 					<div className="flex items-center gap-2">
-						<a href={"/"} target="_blank" rel="noreferrer">
-							{content}
-						</a>
+						{resourceLink ? (
+							<a href={resourceLink} target="_blank" rel="noreferrer">
+								{content}
+							</a>
+						) : (
+							content
+						)}
 						<Popup content={resourceId}>
 							<div
 								className="cursor-pointer bg-gray-100 p-1 rounded-md"
