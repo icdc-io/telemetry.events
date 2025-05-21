@@ -49,13 +49,13 @@ export const eventsListHeaders: EventsListHeadersType[] = [
 		name: ExtendedEventFields.RESOURCE_SERVICE_NAME,
 		headerName: "service",
 		sortable: true,
-		width: 2,
+		width: 1,
 	},
 	{
 		name: ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_NAME,
 		headerName: "resource",
 		sortable: true,
-		width: 2,
+		width: 3,
 	},
 ];
 
