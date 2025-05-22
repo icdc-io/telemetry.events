@@ -161,7 +161,6 @@ const EventsList = ({
 				const { diffHours } = getDifferentHours(event.timeUnixNano);
 				const timeRange = formatDateToDateRange(
 					event.timeUnixNano,
-					t,
 					i18n.language,
 				);
 				const localeDate = formatDateToLocale(
