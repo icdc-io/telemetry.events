@@ -26,7 +26,10 @@ export const getDifferentHours = (timeUnixNano: string) => {
 	return { diffSec: diffMs / 1000, diffMinutes, diffHours };
 };
 
-export const formatDateToDateRange = (timeUnixNano: string, lang: string) => {
+export const formatDateToDateRange = (
+	timeUnixNano: string,
+	lang: string,
+): string => {
 	const { diffSec, diffMinutes, diffHours } = getDifferentHours(timeUnixNano);
 
 	if (diffHours >= 24) return formatDateToLocale(timeUnixNano, lang);
@@ -43,7 +46,7 @@ export const formatDateToDateRange = (timeUnixNano: string, lang: string) => {
 		return rtf.format(-diffMinutes, "minutes");
 	}
 
-	return rtf.format(-diffSec, "seconds");
+	return "lessThan1MinuteAgo";
 };
 
 export const getFormattedDate = (date: Date | null, defaultValue: string) => {

@@ -171,7 +171,7 @@ const EventsList = ({
 				content =
 					diffHours < 24 ? (
 						<Popup content={localeDate}>
-							<p>{timeRange}</p>
+							<p>{t(timeRange)}</p>
 						</Popup>
 					) : (
 						timeRange
