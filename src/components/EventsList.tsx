@@ -161,7 +161,6 @@ const EventsList = ({
 				const { diffHours } = getDifferentHours(event.timeUnixNano);
 				const timeRange = formatDateToDateRange(
 					event.timeUnixNano,
-					t,
 					i18n.language,
 				);
 				const localeDate = formatDateToLocale(
@@ -172,7 +171,7 @@ const EventsList = ({
 				content =
 					diffHours < 24 ? (
 						<Popup content={localeDate}>
-							<p>{timeRange}</p>
+							<p>{t(timeRange)}</p>
 						</Popup>
 					) : (
 						timeRange
