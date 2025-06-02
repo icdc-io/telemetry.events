@@ -114,7 +114,7 @@ const EventDetails = () => {
 			<>
 				<h3>{eventDetails?.scopeLogs[0].logRecords[0].eventName}</h3>
 				<div className="rounded-md border border-gray-200 p-4 mt-4">
-					<h4 className="mt-6">{t("details")}</h4>
+					<h4 className="mt-6">{t("eventDetails")}</h4>
 					<div className="grid grid-cols-3 gap-4">
 						<EventDetailsColumn cells={details.firstColumn} />
 						<EventDetailsColumn

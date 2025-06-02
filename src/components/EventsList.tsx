@@ -211,7 +211,7 @@ const EventsList = ({
 					event[ExtendedEventFields.RESOURCE_CLOUD_RESOURCE_LINK];
 
 				content = content ? (
-					<div className="flex items-center gap-2">
+					<div className="flex items-center justify-between gap-2">
 						{resourceLink ? (
 							<a href={resourceLink} target="_blank" rel="noreferrer">
 								{content}
