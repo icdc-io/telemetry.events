@@ -1,13 +1,16 @@
-const { dependencies } = require("./package.json");
+import { dependencies } from "./package.json";
 
-export const mfConfig = {
+export const mfConfig = (envMode) => ({
 	name: "telemetry_events",
 	filename: "remoteEntry.js",
 	exposes: {
 		"./events": "./src/events",
 	},
 	remotes: {
-		container: "host@http://localhost:8000/general.js",
+		container:
+			envMode === "development"
+				? "host@http://localhost:8000/general.js"
+				: "host@/general.js",
 	},
 	shared: {
 		react: {
@@ -32,4 +35,4 @@ export const mfConfig = {
 		},
 	},
 	types: false,
-};
+});
