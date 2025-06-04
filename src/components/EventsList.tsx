@@ -138,11 +138,15 @@ const EventsList = ({
 			<TableHead
 				key={key}
 				sorted={column === header.name ? direction : null}
-				onSort={() => {
-					if (header.sortable && !isNoEvents) {
-						handleSort(header.name);
-					}
-				}}
+				onSort={
+					header.sortable
+						? () => {
+								if (header.sortable && !isNoEvents) {
+									handleSort(header.name);
+								}
+							}
+						: undefined
+				}
 			>
 				{t(header.headerName)}
 			</TableHead>
