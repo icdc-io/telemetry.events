@@ -19,7 +19,7 @@ export enum ExtendedEventFields {
 	EVENT_ID = "eventId",
 	EVENT_NAME = "eventName",
 	RESOURCE_USER_NAME = "resource.user.name",
-	EVENT_USER_NAME = "event.user.name",
+	EVENT_USER_NAME = "attributes.event.user.name",
 	RESOURCE_SERVICE_NAME = "resource.service.name",
 	RESOURCE_CLOUD_RESOURCE_ID = "resource.cloud.resource_id",
 	RESOURCE_CLOUD_RESOURCE_NAME = "resource.cloud.resource_name",
