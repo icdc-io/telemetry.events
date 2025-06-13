@@ -6,7 +6,7 @@ import "./App.scss";
 import { createJsonData } from "container/Api";
 import { useAppSelector } from "container/ReduxActions";
 import type { RootState } from "container/compiled-types/src/redux/store";
-import { eventsExportPath } from "./AppConstants";
+import { EVENTS_EXPORT_URL, getFullPath } from "./AppConstants";
 import EventDetails from "./components/EventDetails/EventDetails";
 import EventsList from "./components/EventsList";
 import {
@@ -17,7 +17,6 @@ import {
 import { getEventsList } from "./queries/getEventsList";
 import { buildQueryData } from "./utilities/buildQueryData";
 import { debounce } from "./utilities/debounce";
-import { getFormattedDate } from "./utilities/formatDate";
 import { generateAndOpenDownloadLink } from "./utilities/generateAndOpenDownloadLink";
 
 const Events = () => {
@@ -46,17 +45,6 @@ const Events = () => {
 	const [column, setColumn] = useState<string | null>(null);
 	const [isAwaitFetching, setIsAwaitFetching] = useState<boolean>(false);
 
-	const defaultTimeRange = useMemo(() => {
-		const currentDate = new Date();
-		const pastDate = new Date(currentDate);
-		pastDate.setDate(currentDate.getDate() - 90);
-
-		return {
-			current: currentDate.toISOString(),
-			past: pastDate.toISOString(),
-		};
-	}, []);
-
 	const {
 		data: events,
 		refetch,
@@ -67,8 +55,8 @@ const Events = () => {
 			pageLimit: DEFAULT_PER_PAGE,
 			pageOffset: (currentPage - 1) * DEFAULT_PER_PAGE,
 			search,
-			from: getFormattedDate(startDate, defaultTimeRange.past),
-			to: getFormattedDate(endDate, defaultTimeRange.current),
+			from: startDate?.toISOString() || null,
+			to: endDate?.toISOString() || null,
 			sortBy: column,
 			sortOrder: direction,
 		}),
@@ -78,15 +66,19 @@ const Events = () => {
 	);
 
 	const exportEvents = async () => {
-		const data = await createJsonData(
-			eventsExportPath(
-				getFormattedDate(startDate, defaultTimeRange.past),
-				getFormattedDate(endDate, defaultTimeRange.current),
-			),
-			{
-				ids: selectedEvents.map((event) => event.eventId),
-			},
-		);
+		let query = "";
+		if (startDate) {
+			query += `${query ? "&" : "?"}filter[from]=${startDate.toISOString()}`;
+		}
+		if (endDate) {
+			query += `${query ? "&" : "?"}filter[to]=${endDate.toISOString()}`;
+		}
+
+		const exportPath = getFullPath(EVENTS_EXPORT_URL + query);
+
+		const data = await createJsonData(exportPath, {
+			ids: selectedEvents.map((event) => event.eventId),
+		});
 		generateAndOpenDownloadLink(data, "events.json");
 	};
 

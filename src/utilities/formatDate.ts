@@ -48,7 +48,3 @@ export const formatDateToDateRange = (
 
 	return "lessThan1MinuteAgo";
 };
-
-export const getFormattedDate = (date: Date | null, defaultValue: string) => {
-	return date ? date.toISOString() : defaultValue;
-};
