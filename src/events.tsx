@@ -6,6 +6,7 @@ import "./App.scss";
 import { createJsonData } from "container/Api";
 import { useAppSelector } from "container/ReduxActions";
 import type { RootState } from "container/compiled-types/src/redux/store";
+import { useSpecificTranslations } from "container/useSpecificTranslations";
 import { EVENTS_EXPORT_URL, getFullPath } from "./AppConstants";
 import EventDetails from "./components/EventDetails/EventDetails";
 import EventsList from "./components/EventsList";
@@ -22,6 +23,10 @@ import { generateAndOpenDownloadLink } from "./utilities/generateAndOpenDownload
 const Events = () => {
 	const queryClient = useQueryClient();
 	const location = useLocation();
+
+	const { isReady } = useSpecificTranslations(
+		new URL(__webpack_public_path__).origin,
+	);
 
 	const user = useAppSelector((state: RootState) => state.host.user);
 
@@ -150,6 +155,10 @@ const Events = () => {
 				setCurrentPage(1);
 			}
 		};
+
+	if (!isReady) {
+		return null;
+	}
 
 	return (
 		<div className="telemetry_events">
