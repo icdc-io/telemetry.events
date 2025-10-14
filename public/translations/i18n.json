@@ -3,10 +3,7 @@
 		"translation": {
 			"events": "Events",
 			"eventsDescription": "This page displays the last 90 days of all user-initiated and management actions related to your infrastructure.",
-			"date": "Date",
 			"user": "User",
-			"service": "Service",
-			"resource": "Resource",
 			"noEvents": "No events",
 			"clearFilters": "Clear filters",
 			"name": "Name",
@@ -32,10 +29,7 @@
 		"translation": {
 			"events": "События",
 			"eventsDescription": "Эта страница отображает последние 90 дней всех действий пользователей и управленческих действий, связанных с вашей инфраструктурой.",
-			"date": "Дата",
 			"user": "Пользователь",
-			"service": "Сервис",
-			"resource": "Ресурс",
 			"noEvents": "Нет событий",
 			"clearFilters": "Сбросить фильтры",
 			"name": "Название",
