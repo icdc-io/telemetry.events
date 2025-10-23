@@ -31,5 +31,3 @@ declare module "container/CodeSnippet";
 declare module "container/Separator";
 declare module "container/Tooltip";
 declare module "container/Popup";
-declare module "container/useSpecificTranslations";
-declare const __webpack_public_path__: string;
