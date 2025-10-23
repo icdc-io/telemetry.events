@@ -24,8 +24,6 @@ const Events = () => {
 	const location = useLocation();
 
 	const user = useAppSelector((state: RootState) => state.host.user);
-	const host = useAppSelector((state: RootState) => state.host);
-	console.log(host);
 
 	useEffect(() => {
 		return () => {
