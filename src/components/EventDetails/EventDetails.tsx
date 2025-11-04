@@ -1,6 +1,3 @@
-import type { Attribute } from "@/constants/initialData";
-import ButtonBack from "@/general/buttonBack";
-import { getEventDetails as fetchEventDetails } from "@/queries/getEventDetails";
 import CodeSnippet from "container/CodeSnippet";
 import ErrorScreen from "container/ErrorScreen";
 import Loader from "container/Loader";
@@ -8,6 +5,9 @@ import { Segment } from "container/Segment";
 import { Separator } from "container/Separator";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
+import type { Attribute } from "@/constants/initialData";
+import ButtonBack from "@/general/buttonBack";
+import { getEventDetails as fetchEventDetails } from "@/queries/getEventDetails";
 import type { EventDetailsCellProps } from "./EventDetailsCell";
 import EventDetailsColumn from "./EventDetailsColumn";
 

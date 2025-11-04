@@ -1,12 +1,11 @@
-import { getFullPath } from "@/AppConstants";
-import { EVENTS_URL } from "@/AppConstants";
-import { ExtendedEventFields } from "@/constants/initialData";
+import { useFetchData } from "container/Api";
+import { EVENTS_URL, getFullPath } from "@/AppConstants";
 import type {
 	EventsResponseType,
 	ResourceLogType,
 } from "@/constants/initialData";
+import { ExtendedEventFields } from "@/constants/initialData";
 import type { QueryObjectType } from "@/utilities/buildQueryData";
-import { useFetchData } from "container/Api";
 
 export const getEventsList = (
 	queryParams: QueryObjectType,

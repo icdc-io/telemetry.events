@@ -30,7 +30,7 @@ export const formatDateToDateRange = (
 	timeUnixNano: string,
 	lang: string,
 ): string => {
-	const { diffSec, diffMinutes, diffHours } = getDifferentHours(timeUnixNano);
+	const { diffMinutes, diffHours } = getDifferentHours(timeUnixNano);
 
 	if (diffHours >= 24) return formatDateToLocale(timeUnixNano, lang);
 
