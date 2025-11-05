@@ -1,6 +1,6 @@
-import { formatDateToLocale } from "@/utilities/formatDate";
 import CopyButton from "container/CopyButton";
 import { useTranslation } from "react-i18next";
+import { formatDateToLocale } from "@/utilities/formatDate";
 
 export type EventDetailsCellProps = {
 	title: string;
