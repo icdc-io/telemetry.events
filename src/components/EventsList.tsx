@@ -314,13 +314,13 @@ const EventsList = ({
 						className="w-[280px]"
 						placeholder={t("to")}
 					/>
-					{/** biome-ignore lint/a11y/noStaticElementInteractions: button is not static */}
-					<div
+					<button
 						className="cursor-pointer color--primary flex items-center"
+						type="button"
 						onClick={handleClearFilters}
 					>
 						<p>{t("clearFilters")}</p>
-					</div>
+					</button>
 				</section>
 				<div className="flex items-center gap-2">
 					<Button
