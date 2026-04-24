@@ -105,11 +105,7 @@ const Events = () => {
 	);
 
 	useEffect(() => {
-		if (search || startDate || endDate) {
-			debouncedRefetch();
-		} else {
-			setIsAwaitFetching(false);
-		}
+		debouncedRefetch();
 	}, [search, startDate, endDate]);
 
 	useEffect(() => {
