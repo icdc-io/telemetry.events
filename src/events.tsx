@@ -1,11 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { getAppId } from "container/Api";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import "./App.scss";
 import { createJsonData } from "container/Api";
-import { useAppSelector } from "container/ReduxActions";
 import type { RootState } from "container/compiled-types/src/redux/store";
+import { useAppSelector } from "container/ReduxActions";
 import { EVENTS_EXPORT_URL, getFullPath } from "./AppConstants";
 import EventDetails from "./components/EventDetails/EventDetails";
 import EventsList from "./components/EventsList";
@@ -105,11 +105,7 @@ const Events = () => {
 	);
 
 	useEffect(() => {
-		if (search || startDate || endDate) {
-			debouncedRefetch();
-		} else {
-			setIsAwaitFetching(false);
-		}
+		debouncedRefetch();
 	}, [search, startDate, endDate]);
 
 	useEffect(() => {

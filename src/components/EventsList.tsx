@@ -1,15 +1,3 @@
-import {
-	DEFAULT_PER_PAGE,
-	ExtendedEventFields,
-	type ProcessedResourceLogType,
-	type SortDirection,
-	eventsListHeaders,
-} from "@/constants/initialData";
-import {
-	formatDateToDateRange,
-	formatDateToLocale,
-	getDifferentHours,
-} from "@/utilities/formatDate";
 import { Button } from "container/Button";
 import { Checkbox } from "container/Checkbox";
 import { DateTimePicker } from "container/DateTimePicker";
@@ -32,6 +20,18 @@ import { FileJson, RefreshCw, SquareArrowOutUpRight } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import {
+	DEFAULT_PER_PAGE,
+	ExtendedEventFields,
+	eventsListHeaders,
+	type ProcessedResourceLogType,
+	type SortDirection,
+} from "@/constants/initialData";
+import {
+	formatDateToDateRange,
+	formatDateToLocale,
+	getDifferentHours,
+} from "@/utilities/formatDate";
 
 type EventsListPropsType = {
 	search: string;
@@ -224,6 +224,7 @@ const EventsList = ({
 							content
 						)}
 						<Popup content={resourceId}>
+							{/** biome-ignore lint/a11y/noStaticElementInteractions: button is not static */}
 							<div
 								className="cursor-pointer bg-gray-100 p-1 rounded-md"
 								onClick={() =>
@@ -313,12 +314,13 @@ const EventsList = ({
 						className="w-[280px]"
 						placeholder={t("to")}
 					/>
-					<div
+					<button
 						className="cursor-pointer color--primary flex items-center"
+						type="button"
 						onClick={handleClearFilters}
 					>
 						<p>{t("clearFilters")}</p>
-					</div>
+					</button>
 				</section>
 				<div className="flex items-center gap-2">
 					<Button
